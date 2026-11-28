@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "codegraph-plugin",
-  "version": "2026.11.19.01",
+  "version": "2026.11.29-1",
   "description": "CodeGraph CLI and MCP tools with automatic project initialization, indexing, and local Git exclusion.",
   "author": {
     "name": "ririnto"
@@ -10,7 +10,10 @@
   "mcpServers": {
     "codegraph": {
       "command": "sh",
-      "args": ["-c", "exec npx --yes @colbymchenry/codegraph serve --mcp"],
+      "args": [
+        "-c",
+        "if [ -n \"$(unset -f codegraph && command -v codegraph)\" ]; then\n  exec codegraph serve --mcp\nfi\nexec bun x @colbymchenry/codegraph serve --mcp"
+      ],
       "env": {
         "NODE_USE_SYSTEM_CA": "1"
       },

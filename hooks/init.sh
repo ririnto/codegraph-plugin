@@ -17,4 +17,7 @@ if ! cd "$root"; then
 fi
 
 export NODE_USE_SYSTEM_CA=1
-exec npx --yes @colbymchenry/codegraph init --yes <&- >&2
+if [ -n "$(unset -f codegraph && command -v codegraph)" ]; then
+  exec codegraph init --yes <&- >&2
+fi
+exec bun x @colbymchenry/codegraph init --yes <&- >&2

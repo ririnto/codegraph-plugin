@@ -1,7 +1,7 @@
 {
   "name": "codegraph-plugin",
   "displayName": "CodeGraph",
-  "version": "2026.11.19.01",
+  "version": "2026.11.29-1",
   "description": "Find symbols and trace calls with automatic Git checkout indexing.",
   "author": {
     "name": "ririnto"
@@ -27,7 +27,7 @@
       "command": "sh",
       "args": [
         "-c",
-        "exec npx --yes @colbymchenry/codegraph serve --mcp"
+        "if [ -n \"$(unset -f codegraph && command -v codegraph)\" ]; then\n  exec codegraph serve --mcp\nfi\nexec bun x @colbymchenry/codegraph serve --mcp"
       ],
       "env": {
         "NODE_USE_SYSTEM_CA": "1"

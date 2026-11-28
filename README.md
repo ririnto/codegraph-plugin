@@ -1,16 +1,20 @@
 # CodeGraph
 
 Use [CodeGraph](https://github.com/colbymchenry/codegraph) in Claude Code, Codex, or Cursor to find symbols and trace calls in a Git checkout.
-The plugin runs the upstream MCP server through `npx` and initializes the index when a session starts inside a Git worktree.
+The plugin starts the CodeGraph MCP server and initializes the index when a session starts inside a Git worktree.
+Both commands use `codegraph` from the client's `PATH` when available and `bun x @colbymchenry/codegraph` otherwise.
 
 ## Install
 
-Use Git, a POSIX shell, and npm with Node.js 22.19+ on 22.x or 24.6+ on 24.x for system certificate support.
+Use Git and a POSIX shell.
+Put `codegraph` on the client's `PATH` to use an installed copy.
+For the package fallback, install Bun and Node.js 22.19+ on 22.x or 24.6+ on 24.x for system certificate support.
 
-On native Windows, install Git for Windows and Node.js with npm.
+On native Windows, install Git for Windows.
 Make the Git for Windows `bin` directory (usually `C:\Program Files\Git\bin`) available on the user PATH and restart your client.
-From PowerShell, run `sh -c 'git --version && npx --version'` to check the PATH that the plugin needs.
-For a client running inside WSL, install Git, Node.js, and npm in that distribution.
+From PowerShell, run `sh -c 'git --version'` and `sh -c 'command -v codegraph'` to check what the shell can find.
+If `codegraph` is absent, check Bun and Node.js with `sh -c 'bun --version && node --version'`.
+For a client running inside WSL, install the tools in that distribution.
 
 ### Claude Code
 
@@ -40,9 +44,10 @@ For a local install, clone this repository into `~/.cursor/plugins/local/codegra
 ## Use the index
 
 Ask your agent to find a symbol or its callers.
-To check indexing progress from the checkout, run `npx --yes @colbymchenry/codegraph status`.
+To check indexing progress from the checkout, run `codegraph status` if `codegraph` is on your `PATH`.
+Otherwise, run `bun x @colbymchenry/codegraph status`.
 
-On startup, the plugin runs `codegraph init --yes` in the background and adds `.codegraph` to Git’s local exclude file.
+On startup, the plugin initializes the index in the background and adds `.codegraph` to Git’s local exclude file.
 The MCP server keeps the index in sync.
 If file watching is unavailable, initialization can install Git sync hooks.
 Claude Code also initializes each linked worktree on entry.
