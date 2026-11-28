@@ -6,14 +6,15 @@ Both commands use `codegraph` from the client's `PATH` when available and `bun x
 
 ## Install
 
-Use Git and a POSIX shell.
+Use Git, a POSIX shell, and Bun 1.4.0 or later.
 Put `codegraph` on the client's `PATH` to use an installed copy.
-For the package fallback, install Bun and Node.js 22.19+ on 22.x or 24.6+ on 24.x for system certificate support.
+For the package fallback, put `node` on the client's `PATH` too.
+Use Node.js 22.19+ on 22.x or 24.6+ on 24.x for system certificate support.
 
 On native Windows, install Git for Windows.
 Make the Git for Windows `bin` directory (usually `C:\Program Files\Git\bin`) available on the user PATH and restart your client.
-From PowerShell, run `sh -c 'git --version'` and `sh -c 'command -v codegraph'` to check what the shell can find.
-If `codegraph` is absent, check Bun and Node.js with `sh -c 'bun --version && node --version'`.
+From PowerShell, run `sh -c 'git --version && bun --version'` to check what the shell can find.
+If `sh -c 'command -v codegraph'` finds no installed copy, check Node.js with `sh -c 'node --version'`.
 For a client running inside WSL, install the tools in that distribution.
 
 ### Claude Code
@@ -44,8 +45,12 @@ For a local install, clone this repository into `~/.cursor/plugins/local/codegra
 ## Use the index
 
 Ask your agent to find a symbol or its callers.
-To check indexing progress from the checkout, run `codegraph status` if `codegraph` is on your `PATH`.
-Otherwise, run `bun x @colbymchenry/codegraph status`.
+To check indexing progress, run the launcher from the checkout.
+Replace the plugin path with the location of the installed plugin or a local copy.
+
+```sh
+bun --config="/path/to/codegraph-plugin/bunfig.toml" "/path/to/codegraph-plugin/mcp.ts" status
+```
 
 On startup, the plugin initializes the index in the background and adds `.codegraph` to Git’s local exclude file.
 The MCP server keeps the index in sync.

@@ -1,7 +1,7 @@
 {
   "name": "codegraph-plugin",
   "displayName": "CodeGraph",
-  "version": "2026.11.29-1",
+  "version": "2026.11.29-2",
   "description": "Find symbols and trace calls with automatic Git checkout indexing.",
   "author": {
     "name": "ririnto"
@@ -24,10 +24,10 @@
   "mcpServers": {
     "codegraph": {
       "type": "stdio",
-      "command": "sh",
+      "command": "bun",
       "args": [
-        "-c",
-        "if codegraph_path=$(\n  if [ \"$(command -v codegraph)\" = codegraph ]; then\n    unset -f codegraph || :\n  fi\n  command -v codegraph\n); then\n  exec \"$codegraph_path\" serve --mcp\nfi\nexec bun x @colbymchenry/codegraph serve --mcp"
+        "--config=${CURSOR_PLUGIN_ROOT}/bunfig.toml",
+        "${CURSOR_PLUGIN_ROOT}/mcp.ts"
       ],
       "env": {
         "NODE_USE_SYSTEM_CA": "1"
