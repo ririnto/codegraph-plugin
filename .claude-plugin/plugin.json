@@ -12,7 +12,7 @@
       "command": "sh",
       "args": [
         "-c",
-        "if [ -n \"$(unset -f codegraph && command -v codegraph)\" ]; then\n  exec codegraph serve --mcp\nfi\nexec bun x @colbymchenry/codegraph serve --mcp"
+        "if codegraph_path=$(\n  if [ \"$(command -v codegraph)\" = codegraph ]; then\n    unset -f codegraph || :\n  fi\n  command -v codegraph\n); then\n  exec \"$codegraph_path\" serve --mcp\nfi\nexec bun x @colbymchenry/codegraph serve --mcp"
       ],
       "env": {
         "NODE_USE_SYSTEM_CA": "1"

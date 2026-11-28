@@ -19,5 +19,6 @@
       "repository": "https://github.com/ririnto/codegraph-plugin",
       "source": "./"
     }
-  ]
+  ],
+  "version": "2026.11.29-1"
 }

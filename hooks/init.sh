@@ -17,7 +17,12 @@ if ! cd "$root"; then
 fi
 
 export NODE_USE_SYSTEM_CA=1
-if [ -n "$(unset -f codegraph && command -v codegraph)" ]; then
-  exec codegraph init --yes <&- >&2
+if codegraph_path=$(
+  if [ "$(command -v codegraph)" = codegraph ]; then
+    unset -f codegraph || :
+  fi
+  command -v codegraph
+); then
+  exec "$codegraph_path" init --yes <&- >&2
 fi
 exec bun x @colbymchenry/codegraph init --yes <&- >&2
